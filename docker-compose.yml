@@ -1,0 +1,12 @@
+services:
+  finder:
+    build: .
+    restart: unless-stopped
+    init: true
+    volumes:
+      - finder-data:/app/data
+    env_file:
+      - path: .env
+        required: false
+volumes:
+  finder-data:
